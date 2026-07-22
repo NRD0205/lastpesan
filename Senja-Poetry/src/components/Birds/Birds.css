@@ -1,0 +1,75 @@
+/* ============================================
+   Birds — Silhouettes flying across sunset sky
+   ============================================ */
+
+.birds-container {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-birds);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bird-flock {
+  position: absolute;
+  left: -200px;
+}
+
+.bird-flock--1 {
+  top: 22%;
+  animation: flockFly 45s linear infinite;
+}
+
+.bird-flock--2 {
+  top: 38%;
+  animation: flockFly 65s linear infinite 18s;
+}
+
+@keyframes flockFly {
+  0% {
+    transform: translate(0, 0);
+  }
+  50% {
+    transform: translate(calc(60vw), -30px);
+  }
+  100% {
+    transform: translate(calc(100vw + 300px), -60px);
+  }
+}
+
+.bird {
+  position: absolute;
+  width: 24px;
+  height: 12px;
+}
+
+.bird__wing {
+  position: absolute;
+  top: 0;
+  width: 14px;
+  height: 3px;
+  background: #3A2010;
+  border-radius: 2px;
+}
+
+.bird__wing--left {
+  left: 0;
+  transform-origin: right center;
+  animation: flapLeft 0.8s ease-in-out infinite alternate;
+}
+
+.bird__wing--right {
+  right: 0;
+  transform-origin: left center;
+  animation: flapRight 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes flapLeft {
+  0% { transform: rotate(-35deg); }
+  100% { transform: rotate(35deg); }
+}
+
+@keyframes flapRight {
+  0% { transform: rotate(35deg); }
+  100% { transform: rotate(-35deg); }
+}

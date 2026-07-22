@@ -1,0 +1,65 @@
+/* ============================================
+   Footer — Sunset romantic footer
+   ============================================ */
+
+.footer {
+  position: relative;
+  z-index: var(--z-content);
+  padding: 5rem 2rem 4rem;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(35, 15, 8, 0.7) 40%,
+    rgba(20, 8, 4, 0.95) 100%
+  );
+  text-align: center;
+}
+
+.footer__divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+}
+
+.footer__divider-sun {
+  font-size: 1.1rem;
+}
+
+.footer__divider-line {
+  width: 120px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 180, 80, 0.4), transparent);
+}
+
+.footer__content {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.footer__quote {
+  font-family: var(--font-poem);
+  font-size: 1.3rem;
+  font-style: italic;
+  line-height: 1.8;
+  color: var(--text-gold);
+  margin-bottom: 2rem;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.4);
+}
+
+.footer__decor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  margin-bottom: 1.8rem;
+  font-size: 1.2rem;
+  opacity: 0.8;
+}
+
+.footer__copyright {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  letter-spacing: 0.5px;
+}

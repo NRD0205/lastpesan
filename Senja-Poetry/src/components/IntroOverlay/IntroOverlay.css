@@ -1,0 +1,114 @@
+/* ============================================
+   IntroOverlay — Sunset entrance screen
+   ============================================ */
+
+.intro-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-intro);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at center, rgba(60, 25, 10, 0.95), rgba(20, 8, 4, 0.98));
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  transition: opacity 1s var(--ease-smooth), visibility 1s var(--ease-smooth);
+}
+
+.intro-overlay--hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.intro-card {
+  position: relative;
+  max-width: 480px;
+  width: 90%;
+  padding: 3.5rem 2.5rem;
+  background: rgba(255, 230, 190, 0.06);
+  border: 1px solid rgba(255, 180, 80, 0.3);
+  border-radius: 28px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5), 0 0 40px rgba(255, 150, 40, 0.2);
+  text-align: center;
+}
+
+.intro-card__glow {
+  position: absolute;
+  top: -40px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 240px;
+  height: 120px;
+  background: radial-gradient(circle, rgba(255, 160, 40, 0.3), transparent 70%);
+}
+
+.intro-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-bottom: 2rem;
+  outline: none;
+}
+
+.intro-icon-wrapper {
+  position: relative;
+  width: 90px;
+  height: 90px;
+  margin: 0 auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255, 200, 100, 0.3), rgba(255, 140, 40, 0.1));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 200, 100, 0.4);
+  transition: transform 0.4s var(--ease-bounce);
+}
+
+.intro-button:hover .intro-icon-wrapper {
+  transform: scale(1.12);
+}
+
+.intro-sun-icon {
+  font-size: 3rem;
+  filter: drop-shadow(0 0 12px #FF9900);
+}
+
+.icon-pulse-ring {
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 180, 80, 0.4);
+  animation: ringPulse 2.5s ease-out infinite;
+}
+
+@keyframes ringPulse {
+  0% { transform: scale(0.9); opacity: 1; }
+  100% { transform: scale(1.4); opacity: 0; }
+}
+
+.intro-title {
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  margin-bottom: 0.8rem;
+  background: linear-gradient(135deg, #FFF0D0, #FFB347);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.intro-subtitle {
+  font-family: var(--font-poem);
+  font-size: 1.15rem;
+  color: var(--text-secondary);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.intro-prompt {
+  font-size: 0.85rem;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--text-gold);
+  opacity: 0.8;
+}

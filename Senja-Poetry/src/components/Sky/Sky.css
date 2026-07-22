@@ -1,0 +1,92 @@
+/* ============================================
+   Sky — Scroll-driven story sunset gradient layers
+   ============================================ */
+
+.sky {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-sky);
+  overflow: hidden;
+  background: #1A0C28;
+}
+
+.sky__layer {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.4s ease-out;
+}
+
+/* Stage 1: Golden Hour (Top of page) */
+.sky__layer--golden {
+  background: linear-gradient(
+    180deg,
+    #3B5B88 0%,
+    #5A7AA8 15%,
+    #9B78A0 35%,
+    #D89088 55%,
+    #F4B870 75%,
+    #FFE0A0 90%,
+    #FFF2D0 100%
+  );
+}
+
+/* Stage 2: Mid Sunset (Middle of letter) */
+.sky__layer--mid {
+  background: linear-gradient(
+    180deg,
+    #2E2055 0%,
+    #583366 20%,
+    #994870 40%,
+    #D86550 60%,
+    #F09040 80%,
+    #FFC060 95%,
+    #FFE4B0 100%
+  );
+}
+
+/* Stage 3: Deep Twilight Horizon (Bottom / Reflection) */
+.sky__layer--deep {
+  background: linear-gradient(
+    180deg,
+    #181035 0%,
+    #381A45 22%,
+    #6E2B50 45%,
+    #AA3C45 68%,
+    #D06438 85%,
+    #E89045 95%,
+    #F5B865 100%
+  );
+}
+
+/* Atmospheric haze near horizon */
+.sky__haze {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 38%;
+  background: linear-gradient(
+    to top,
+    rgba(255, 220, 160, 0.45) 0%,
+    rgba(240, 140, 90, 0.2) 50%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* Warm radial sunwash from sun */
+.sky__sunwash {
+  position: absolute;
+  bottom: 15%;
+  left: 50%;
+  width: 120vw;
+  height: 70vh;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255, 200, 80, 0.3) 0%,
+    rgba(255, 140, 50, 0.15) 35%,
+    rgba(200, 80, 50, 0.05) 60%,
+    transparent 85%
+  );
+  pointer-events: none;
+}

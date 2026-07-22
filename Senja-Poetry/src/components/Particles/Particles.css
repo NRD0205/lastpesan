@@ -1,0 +1,84 @@
+/* ============================================
+   Particles — Dust motes & butterflies
+   ============================================ */
+
+.particles-container {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-particles);
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.dust-mote {
+  position: absolute;
+  border-radius: 50%;
+  background: #FFE8A0;
+  box-shadow: 0 0 8px #FFC040, 0 0 15px rgba(255, 180, 50, 0.6);
+  animation: moteFloat ease-in-out infinite;
+}
+
+@keyframes moteFloat {
+  0% {
+    transform: translateY(0) translateX(0);
+    opacity: 0;
+  }
+  20% {
+    opacity: var(--mote-opacity);
+  }
+  80% {
+    opacity: var(--mote-opacity);
+  }
+  100% {
+    transform: translateY(-80vh) translateX(60px);
+    opacity: 0;
+  }
+}
+
+/* Butterfly */
+.butterfly {
+  position: absolute;
+  width: 14px;
+  height: 10px;
+  animation: butterflyPath linear infinite alternate;
+}
+
+@keyframes butterflyPath {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  25% { transform: translate(40px, -25px) rotate(15deg); }
+  50% { transform: translate(90px, 10px) rotate(-10deg); }
+  75% { transform: translate(140px, -30px) rotate(20deg); }
+  100% { transform: translate(180px, 5px) rotate(0deg); }
+}
+
+.butterfly__wing {
+  position: absolute;
+  top: 0;
+  width: 8px;
+  height: 10px;
+  background: radial-gradient(circle, #FFA040, #E85020);
+  border-radius: 50% 50% 20% 50%;
+  box-shadow: 0 0 4px rgba(255, 160, 50, 0.8);
+}
+
+.butterfly__wing--left {
+  left: 0;
+  transform-origin: right center;
+  animation: flapLeftWing 0.2s ease-in-out infinite alternate;
+}
+
+.butterfly__wing--right {
+  right: 0;
+  transform-origin: left center;
+  animation: flapRightWing 0.2s ease-in-out infinite alternate;
+}
+
+@keyframes flapLeftWing {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.2); }
+}
+
+@keyframes flapRightWing {
+  0% { transform: scaleX(1); }
+  100% { transform: scaleX(0.2); }
+}

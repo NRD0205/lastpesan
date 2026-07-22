@@ -1,0 +1,10 @@
+/* ============================================
+   MouseTrail — Golden particle canvas overlay
+   ============================================ */
+
+.mouse-trail-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-mouse-trail);
+  pointer-events: none;
+}
